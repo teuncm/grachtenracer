@@ -58,4 +58,4 @@ Every push to `main` is put online by GitHub Actions (`.github/workflows/deploy.
 
 ## Map data
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Keep this credit, and the one on the start screen, in any copy.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Building heights are derived from [3DBAG](https://3dbag.nl) by tudelft3d and 3DGI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), simplified to one roof height per building. Keep these credits, and the one on the start screen, in any copy.
