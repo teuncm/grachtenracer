@@ -1,0 +1,9 @@
+// Test helper, not loaded by the game: freeze the camera anywhere for a look at the assets.
+window.shot = (c, t, fov = .9) => { window.camera = () => { view.focus = [t[0], 1, t[2]]; view.fade = 0; lookAt(c, t, fov); G.aim = [t[0], t[1], t[2]]; }; }; window.play = () => { $('menu').hidden = true; $('hud').hidden = false; G.mode = 'play'; mouse.nolock = true; };
+window.near = (b, d, a, h, fov, ty = .9) => shot([b.x + Math.cos(b.a + a) * d, h, b.z + Math.sin(b.a + a) * d], [b.x, ty, b.z], fov); window.wait = s => new Promise(r => setTimeout(r, s * 1000)); window.hush = () => { $('hud').hidden = true; };
+window.ready = async () => { while (G.mode === 'load') await wait(.1); play(); hush(); await wait(.3); };
+// GPU cost of one frame in milliseconds, forced to finish; and a run that keeps the player on a quay while wanted
+window.cost = (n = 40) => { resize(); draw(); const px = new Uint8Array(4), f = window.frame; const a = []; for (let i = 0; i < n; i++) { const t = performance.now(); draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); a.push(performance.now() - t); } a.sort((x, y) => x - y); return { ms: +a[n >> 1].toFixed(2), max: +a[n - 1].toFixed(1), calls: stats.calls, tris: stats.tris | 0, px: canvas.width + 'x' + canvas.height }; };
+window.ashore = (d = 2) => { const m = G.me; if (G.boat) leave(); m.on = null; const s = World.shore(m.x, m.z), g = World.shoreGrad(m.x, m.z); m.x -= g[0] * (s + d); m.z -= g[1] * (s + d); m.y = 1.6; m.vy = 0; m.swim = false; m.ground = true; G.yaw = Math.atan2(g[1], g[0]); };
+// a hidden pane gets no animation frames, so advance the game by hand: go(s) steps s seconds and draws the last frame
+window.adv = (s, f) => { const d = window.draw; window.draw = () => { }; for (let i = 0, n = s * 60 | 0; i < n; i++) { if (f && f(i) === false) break; tick(1 / 60); } window.draw = d; resize(); camera(0); draw(); };

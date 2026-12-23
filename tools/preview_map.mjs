@@ -1,0 +1,8 @@
+// Draws map.js as an SVG overview. usage: node preview_map.mjs <map.js> <out.svg>
+import fs from 'fs'; const window = {}; new Function('window', fs.readFileSync(process.argv[2], 'utf8'))(window); const M = window.MAP;
+const dec = s => { const b = Buffer.from(s, 'base64'); return new Int16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
+const rd = a => { let i = 0; return { more: () => i < a.length, n: () => a[i++], ring() { const k = a[i++]; let s = ''; for (let j = 0; j < k; j++, i += 2) s += (j ? 'L' : 'M') + (a[i] / 10).toFixed(0) + ' ' + (a[i + 1] / 10).toFixed(0); return s + 'Z'; } }; };
+let water = '', br = ''; const b = ['', '']; let R = rd(dec(M.water)); while (R.more()) { let k = R.n(), s = ''; while (k--) s += R.ring(); water += `<path d="${s}"/>`; }
+R = rd(dec(M.buildings)); while (R.more()) { const k = R.n(); R.n(); b[k === 1 ? 1 : 0] += R.ring(); } R = rd(dec(M.bridges)); while (R.more()) br += R.ring();
+const esc = s => s.replace(/&/g, '&amp;'), t = M.stops.map(([n, x, z]) => `<circle cx="${x}" cy="${z}" r="13" fill="#ff6a13" stroke="#fff" stroke-width="4"/><text x="${x + 20}" y="${z + 11}">${esc(n)}</text>`).join('');
+fs.writeFileSync(process.argv[3], `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1500 -1500 3000 3000"><rect x="-1500" y="-1500" width="3000" height="3000" fill="#2b2433"/><g fill="#4fa3cf" fill-rule="evenodd">${water}</g><path d="${b[0]}" fill="#8a5a4a"/><path d="${b[1]}" fill="#f2c14e"/><path d="${br}" fill="#e9e3d6"/><g font-family="sans-serif" font-weight="700" font-size="32" fill="#fff" stroke="#2b2433" stroke-width="7" paint-order="stroke">${t}</g><text x="-1480" y="1480" font-family="sans-serif" font-size="30" fill="#fff">© OpenStreetMap contributors (ODbL)</text></svg>`);
