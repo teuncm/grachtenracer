@@ -20,11 +20,13 @@ Then go to http://localhost:8123. Add `?mobile` to the address to test the phone
 
 | Key | Action |
 | --- | --- |
-| W S | Throttle, or walk |
+| X Z, or mouse wheel | Throttle lever up, down |
+| W S | Sail at the set speed, brake or reverse, or walk |
 | A D | Steer, or walk |
 | F | Climb onto the quay, board or steal a boat |
 | E | Pick something up, or climb onto the quay |
 | H | Call out on marine radio channel 10 |
+| J | Radio on or off |
 | Mouse | Look around |
 | Click | Shoot or throw |
 | 1 2 3 4 | Handgun (find it first), cheese board, wine, whatever is in your hand |
